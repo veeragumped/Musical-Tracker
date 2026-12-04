@@ -78,4 +78,27 @@ function renderWatchlist() {
   });
 }
 
+const searchInput = document.querySelector('.search-bar');
+
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const keyword = searchInput.value.trim().toLowerCase();
+
+    cards.forEach((card) => {
+      const title = card
+        .querySelector('.movie-title')
+        .textContent.toLowerCase();
+      const year = card.querySelector('.movie-year').textContent.toLowerCase();
+      const info = card.querySelector('.info').textContent.toLowerCase();
+
+      const isMatch =
+        title.includes(keyword) ||
+        year.includes(keyword) ||
+        info.includes(keyword);
+
+      card.classList.toggle('hide', !isMatch);
+    });
+  });
+}
+
 renderWatchlist();
